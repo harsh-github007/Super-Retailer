@@ -4,6 +4,20 @@ A five-page Power BI report on the sales of two Australian clothing chains, **Re
 
 The report is [`Super Retailer Report.pbix`](Super%20Retailer%20Report.pbix). Opening it needs [Power BI Desktop](https://powerbi.microsoft.com/desktop/), which runs on Windows. On a Mac, upload it to the Power BI web service, or use a Windows virtual machine.
 
+## Check price risk and fiscal totals
+
+Use Python 3.9 or later to run [the calculator](retail.py). It reads no workbook or PBIX data. The default run uses the rounded 42.5% gross margin below and reproduces the six scenarios in the [calculation notes](docs/calculation-notes.md).
+
+```bash
+python3 retail.py price
+python3 retail.py price --margin 42.5 --change -5 5 --elasticity -1 -2 -3
+python3 -m unittest discover -s tests -v
+```
+
+Enter the margin and price change in percent. The output shows changes in units, revenue and gross profit. Break-even elasticity keeps gross profit at the original level. For a price increase, a more negative elasticity reduces profit below that level. For a price cut, the direction reverses. A price at or below unit cost cannot restore positive gross profit.
+
+To check a monthly export, save one row per month in date order. Use a header of `month,revenue` and rows such as `2016-07,1200.50`. Run `python3 retail.py ytd monthly.csv`. The total resets in July and the fiscal year takes its ending year. The tool marks the first year as partial if the export starts after July. It rejects duplicate months and gaps. The original Power BI measures remain unchanged.
+
 ## Open and edit in Power BI
 
 1. Download and open [`Super Retailer Report.pbix`](Super%20Retailer%20Report.pbix) in Power BI Desktop.

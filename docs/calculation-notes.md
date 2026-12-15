@@ -26,7 +26,9 @@ Simulated profit   = SUMX(Sales, (Sales[Sale Price] * (1 + [Price Change % Value
                                * Sales[Total Units] * POWER(1 + [Price Change % Value], [Elasticity Value]))
 ```
 
-Worked on this data, a price rise helps profit far more than revenue, and how much depends on how customers respond:
+Use `python3 retail.py price` to reproduce the table. With constant unit cost, a common price change $d$, a common elasticity $e$ and original gross margin $m$, units have multiplier $(1+d)^e$. Revenue has multiplier $(1+d)^{1+e}$. Profit has multiplier $(1+d/m)(1+d)^e$. This follows from subtracting the original unit cost from each new unit price and summing over products. For $d \ne 0$ and $d > -m$, unchanged profit requires $e = -\log(1+d/m)/\log(1+d)$.
+
+The table uses the rounded 42.5% gross margin. These are scenarios. The report does not estimate elasticity or changes in product mix.
 
 | Price change | Customers' response (elasticity) | Revenue | Profit |
 | --- | --- | ---: | ---: |
